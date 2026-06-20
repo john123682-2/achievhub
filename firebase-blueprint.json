@@ -1,0 +1,89 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "The user profile containing student personal details, interests, achievement metrics, and preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "The unique Firebase Authentication UID of the student." },
+        "name": { "type": "string", "description": "Student's full name." },
+        "email": { "type": "string", "description": "Student's registered email address." },
+        "photoURL": { "type": "string", "description": "Profile picture URL." },
+        "careerInterests": { "type": "string", "description": "Primary academic or career areas of interest." },
+        "achievementScore": { "type": "number", "description": "Aggregated achievement score based on certifications and activities." },
+        "profileState": { "type": "string", "description": "Serialized settings or layout configuration." },
+        "school": { "type": "string", "description": "Student's registered institution/school name." },
+        "badgesCertsCount": { "type": "number", "description": "Combined count of verified certificates and active projects." },
+        "region": { "type": "string", "description": "The geographical region of the student (ex. Asia-Pacific, Americas, Europe)." }
+      },
+      "required": ["userId", "name", "email"]
+    },
+    "Certificate": {
+      "title": "Certificate",
+      "description": "An award, course certificate, or competition achievement uploaded by the student.",
+      "type": "object",
+      "properties": {
+        "certificateId": { "type": "string", "description": "Unique identifier of the certificate record." },
+        "userId": { "type": "string", "description": "The student UID who owns this certificate." },
+        "title": { "type": "string", "description": "Title of the achievement or certificate." },
+        "organizer": { "type": "string", "description": "The institute or body that issued this certificate." },
+        "category": { "type": "string", "description": "Category of the achievement (e.g. Robotics, AI, Programming, math, public speaking)." },
+        "date": { "type": "string", "description": "ISO date string representing when the certificate was issued." },
+        "level": { "type": "string", "description": "Tier/level (e.g. International, National, Regional, Local, School)." },
+        "skills": { "type": "string", "description": "Comma-separated or narrative skills associated with this certificate." },
+        "summary": { "type": "string", "description": "AI-generated summary about the certificate's details." },
+        "imageUrl": { "type": "string", "description": "Base64 data or mock visual depiction of the certificate." },
+        "createdAt": { "type": "string", "description": "Timestamp of record upload." }
+      },
+      "required": ["certificateId", "userId", "title", "organizer", "category"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Student project records used to demonstrate applied skills.",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "skills": { "type": "string" },
+        "projectUrl": { "type": "string" },
+        "githubUrl": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["projectId", "userId", "title", "description"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Timeline log of user achievements, certificates uploaded, or milestones reached.",
+      "type": "object",
+      "properties": {
+        "activityId": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "type": { "type": "string" },
+        "timestamp": { "type": "string" }
+      },
+      "required": ["activityId", "userId", "title", "type", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Secure location to store user configurations."
+    },
+    "/certificates/{certificateId}": {
+      "schema": "Certificate",
+      "description": "Student uploaded documents and award achievements."
+    },
+    "/projects/{projectId}": {
+      "schema": "Project",
+      "description": "Student product or hobby projects."
+    },
+    "/activities/{activityId}": {
+      "schema": "ActivityLog",
+      "description": "Timeline feed of activities."
+    }
+  }
+}

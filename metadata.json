@@ -1,0 +1,8 @@
+{
+  "name": "AchieveHub",
+  "description": "A GitHub-like achievement tracker for students, enabling them to upload certificates, analyze achievements, suggestions career growth opportunity, and build portfolios with AI mentoring.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

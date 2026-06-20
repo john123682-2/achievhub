@@ -1,0 +1,108 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // 1. Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Phase 3: Primitive Definitions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Helper validation for UserProfile
+    function isValidUserProfile(data) {
+      return data.userId == request.auth.uid
+        && data.name is string && data.name.size() > 0 && data.name.size() <= 200
+        && data.email is string && data.email.size() > 0 && data.email.size() <= 200
+        && (data.photoURL == null || (data.photoURL is string && data.photoURL.size() <= 1000))
+        && (data.careerInterests == null || (data.careerInterests is string && data.careerInterests.size() <= 1000))
+        && (data.achievementScore == null || data.achievementScore is number)
+        && (data.profileState == null || (data.profileState is string && data.profileState.size() <= 5000))
+        && (data.school == null || (data.school is string && data.school.size() <= 400))
+        && (data.badgesCertsCount == null || data.badgesCertsCount is number)
+        && (data.region == null || (data.region is string && data.region.size() <= 200));
+    }
+
+    match /users/{userId} {
+      allow read: if true; // User profiles and ranking lists can be viewed publicly
+      allow create: if isOwner(userId) && isValidUserProfile(incoming());
+      allow update: if isOwner(userId) && isValidUserProfile(incoming());
+      allow delete: if false;
+    }
+
+    // Helper validation for Certificate
+    function isValidCertificate(data) {
+      return data.userId == request.auth.uid
+        && data.certificateId is string && data.certificateId.size() > 0
+        && data.title is string && data.title.size() > 0 && data.title.size() <= 400
+        && data.organizer is string && data.organizer.size() > 0 && data.organizer.size() <= 400
+        && data.category is string && data.category.size() > 0 && data.category.size() <= 200
+        && (data.date == null || (data.date is string && data.date.size() <= 100))
+        && (data.level == null || (data.level is string && data.level.size() <= 100))
+        && (data.skills == null || (data.skills is string && data.skills.size() <= 1000))
+        && (data.summary == null || (data.summary is string && data.summary.size() <= 5000))
+        && (data.imageUrl == null || (data.imageUrl is string && data.imageUrl.size() <= 100000)); // Large base64 string or url
+    }
+
+    match /certificates/{certificateId} {
+      allow read: if true; // Portfolios are public
+      allow create: if isSignedIn() && isValidId(certificateId) && incoming().userId == request.auth.uid && isValidCertificate(incoming());
+      allow update: if isSignedIn() && isValidId(certificateId) && existing().userId == request.auth.uid && incoming().userId == request.auth.uid && isValidCertificate(incoming());
+      allow delete: if isSignedIn() && existing().userId == request.auth.uid;
+    }
+
+    // Helper validation for Project
+    function isValidProject(data) {
+      return data.userId == request.auth.uid
+        && data.projectId is string && data.projectId.size() > 0
+        && data.title is string && data.title.size() > 0 && data.title.size() <= 400
+        && data.description is string && data.description.size() > 0 && data.description.size() <= 4000
+        && (data.category == null || (data.category is string && data.category.size() <= 200))
+        && (data.skills == null || (data.skills is string && data.skills.size() <= 1000))
+        && (data.projectUrl == null || (data.projectUrl is string && data.projectUrl.size() <= 1000))
+        && (data.githubUrl == null || (data.githubUrl is string && data.githubUrl.size() <= 1000));
+    }
+
+    match /projects/{projectId} {
+      allow read: if true; // Portfolios are public
+      allow create: if isSignedIn() && isValidId(projectId) && incoming().userId == request.auth.uid && isValidProject(incoming());
+      allow update: if isSignedIn() && isValidId(projectId) && existing().userId == request.auth.uid && incoming().userId == request.auth.uid && isValidProject(incoming());
+      allow delete: if isSignedIn() && existing().userId == request.auth.uid;
+    }
+
+    // Helper validation for ActivityLog
+    function isValidActivityLog(data) {
+      return data.userId == request.auth.uid
+        && data.activityId is string && data.activityId.size() > 0
+        && data.title is string && data.title.size() > 0 && data.title.size() <= 600
+        && data.type is string && data.type.size() > 0 && data.type.size() <= 100
+        && data.timestamp is string && data.timestamp.size() <= 100;
+    }
+
+    match /activities/{activityId} {
+      allow read: if true; // Public timeline list queries
+      allow create: if isSignedIn() && isValidId(activityId) && incoming().userId == request.auth.uid && isValidActivityLog(incoming());
+      allow update: if isSignedIn() && isValidId(activityId) && existing().userId == request.auth.uid && incoming().userId == request.auth.uid && isValidActivityLog(incoming());
+      allow delete: if isSignedIn() && existing().userId == request.auth.uid;
+    }
+  }
+}
