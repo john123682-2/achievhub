@@ -1,20 +1,62 @@
+# 🚀 Built by Harshil Goyal
+
 <div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
+
+![Profile Views](https://komarev.com/ghpvc/?username=harshilgoyalup&style=for-the-badge&color=blue)
+![Made With Love](https://img.shields.io/badge/Made%20with-❤️-red?style=for-the-badge)
+![AI Powered](https://img.shields.io/badge/AI-Powered-8A2BE2?style=for-the-badge)
+
+### 💻 Built with passion, AI, and lots of coffee.
+
 </div>
 
-# Run and deploy your AI Studio app
+---
 
-This contains everything you need to run your app locally.
+## 👨‍💻 Developer
 
-View your app in AI Studio: https://ai.studio/apps/b2a9b757-a827-4fd2-902d-6cd83be729dc
+**Harshil Goyal**
 
-## Run Locally
+🚀 Student Developer | AI Enthusiast | Web Developer | Automation Builder
 
-**Prerequisites:**  Node.js
+- 🌐 GitHub: https://github.com/harshilgoyalup
+- 💼 Building AI-powered applications
+- 🤖 Exploring Generative AI & Automation
+- ⚡ Passionate about creating modern web experiences
 
+---
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## 🛠️ Tech Stack
+
+<p align="left">
+<img src="https://skillicons.dev/icons?i=python,javascript,typescript,react,nextjs,nodejs,express,html,css,tailwind,git,github,vscode,mongodb,firebase,vercel" />
+</p>
+
+---
+
+## ✨ About
+
+This project was designed and developed by **Harshil Goyal**.
+
+Every line of code reflects a passion for learning, building, and solving real-world problems using modern technologies and AI.
+
+---
+
+## ⭐ Support
+
+If you like this project:
+
+⭐ Star the repository
+
+🍴 Fork it
+
+📢 Share it with others
+
+---
+
+<div align="center">
+
+## ❤️ Built with dedication by **Harshil Goyal**
+
+*"Code. Learn. Build. Repeat."*
+
+</div>
